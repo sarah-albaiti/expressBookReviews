@@ -3,6 +3,7 @@ let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
+const axios = require("axios");
 
 
 public_users.post("/register", (req, res) => {
@@ -99,4 +100,38 @@ public_users.get('/review/:isbn', function (req, res) {
   return res.status(200).json(reviews);
 });
 
+const BASE_URL = "http://localhost:5000";
+
+// Task 10: Get all books using async-await
+const getAllBooks = async () => {
+  const response = await axios.get(`${BASE_URL}/`);
+  return response.data;
+};
+
+// Task 11: Get book by ISBN using Promises
+const getBookByISBN = (isbn) => {
+  return axios.get(`${BASE_URL}/isbn/${isbn}`)
+    .then(response => response.data);
+};
+
+// Task 12: Get books by author using async-await
+const getBooksByAuthor = async (author) => {
+  const response = await axios.get(
+    `${BASE_URL}/author/${encodeURIComponent(author)}`
+  );
+  return response.data;
+};
+
+// Task 13: Get books by title using async-await
+const getBooksByTitle = async (title) => {
+  const response = await axios.get(
+    `${BASE_URL}/title/${encodeURIComponent(title)}`
+  );
+  return response.data;
+};
+
+module.exports.getAllBooks = getAllBooks;
+module.exports.getBookByISBN = getBookByISBN;
+module.exports.getBooksByAuthor = getBooksByAuthor;
+module.exports.getBooksByTitle = getBooksByTitle;
 module.exports.general = public_users;
